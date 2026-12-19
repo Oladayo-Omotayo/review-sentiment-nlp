@@ -1,0 +1,245 @@
+{
+  "seed": 42,
+  "dataset": "Stanford aclImdb (Maas et al., 2011), official train/test split",
+  "train_subsample": {
+    "n": 16000,
+    "per_class": 8000,
+    "label_counts": {
+      "1": 8000,
+      "0": 8000
+    }
+  },
+  "test_subsample": {
+    "n": 4000,
+    "per_class": 2000,
+    "label_counts": {
+      "0": 2000,
+      "1": 2000
+    }
+  },
+  "review_length_words_train": {
+    "negative": {
+      "count": 8000,
+      "mean": 228.0,
+      "median": 173.0,
+      "std": 163.8
+    },
+    "positive": {
+      "count": 8000,
+      "mean": 235.9,
+      "median": 173.0,
+      "std": 179.2
+    }
+  },
+  "tuning_validation": [
+    {
+      "C": 0.5,
+      "validation_accuracy": 0.890625,
+      "validation_f1_positive": 0.8930317848410758
+    },
+    {
+      "C": 1.0,
+      "validation_accuracy": 0.8978125,
+      "validation_f1_positive": 0.9000916590284143
+    },
+    {
+      "C": 4.0,
+      "validation_accuracy": 0.9071875,
+      "validation_f1_positive": 0.908811789990789
+    },
+    {
+      "C": 10.0,
+      "validation_accuracy": 0.9084375,
+      "validation_f1_positive": 0.9100399140313171
+    }
+  ],
+  "selected_C": 10.0,
+  "models": [
+    {
+      "model": "Baseline: TF-IDF unigrams + LogReg (C=1)",
+      "accuracy": 0.87725,
+      "precision_positive": 0.8801007556675063,
+      "recall_positive": 0.8735,
+      "f1_positive": 0.8767879548306148,
+      "precision_macro": 0.8772712215062097,
+      "recall_macro": 0.8772500000000001,
+      "f1_macro": 0.8772482738038503,
+      "confusion_matrix": [
+        [
+          1762,
+          238
+        ],
+        [
+          253,
+          1747
+        ]
+      ],
+      "classification_report": {
+        "negative": {
+          "precision": 0.8744416873449131,
+          "recall": 0.881,
+          "f1-score": 0.8777085927770859,
+          "support": 2000.0
+        },
+        "positive": {
+          "precision": 0.8801007556675063,
+          "recall": 0.8735,
+          "f1-score": 0.8767879548306148,
+          "support": 2000.0
+        },
+        "accuracy": 0.87725,
+        "macro avg": {
+          "precision": 0.8772712215062097,
+          "recall": 0.8772500000000001,
+          "f1-score": 0.8772482738038503,
+          "support": 4000.0
+        },
+        "weighted avg": {
+          "precision": 0.8772712215062097,
+          "recall": 0.87725,
+          "f1-score": 0.8772482738038503,
+          "support": 4000.0
+        }
+      }
+    },
+    {
+      "model": "Stronger: TF-IDF uni+bigrams + LogReg (C=10.0)",
+      "accuracy": 0.892,
+      "precision_positive": 0.8951612903225806,
+      "recall_positive": 0.888,
+      "f1_positive": 0.891566265060241,
+      "precision_macro": 0.8920250896057347,
+      "recall_macro": 0.892,
+      "f1_macro": 0.8919982719723516,
+      "confusion_matrix": [
+        [
+          1792,
+          208
+        ],
+        [
+          224,
+          1776
+        ]
+      ],
+      "classification_report": {
+        "negative": {
+          "precision": 0.8888888888888888,
+          "recall": 0.896,
+          "f1-score": 0.8924302788844621,
+          "support": 2000.0
+        },
+        "positive": {
+          "precision": 0.8951612903225806,
+          "recall": 0.888,
+          "f1-score": 0.891566265060241,
+          "support": 2000.0
+        },
+        "accuracy": 0.892,
+        "macro avg": {
+          "precision": 0.8920250896057347,
+          "recall": 0.892,
+          "f1-score": 0.8919982719723516,
+          "support": 4000.0
+        },
+        "weighted avg": {
+          "precision": 0.8920250896057347,
+          "recall": 0.892,
+          "f1-score": 0.8919982719723516,
+          "support": 4000.0
+        }
+      }
+    }
+  ],
+  "top_terms": [
+    {
+      "most_positive_terms": "great",
+      "positive_coefficient": 10.364,
+      "most_negative_terms": "bad",
+      "negative_coefficient": -11.895
+    },
+    {
+      "most_positive_terms": "excellent",
+      "positive_coefficient": 8.925,
+      "most_negative_terms": "worst",
+      "negative_coefficient": -11.855
+    },
+    {
+      "most_positive_terms": "perfect",
+      "positive_coefficient": 8.49,
+      "most_negative_terms": "awful",
+      "negative_coefficient": -10.253
+    },
+    {
+      "most_positive_terms": "wonderful",
+      "positive_coefficient": 7.13,
+      "most_negative_terms": "boring",
+      "negative_coefficient": -9.34
+    },
+    {
+      "most_positive_terms": "best",
+      "positive_coefficient": 6.938,
+      "most_negative_terms": "the worst",
+      "negative_coefficient": -9.038
+    },
+    {
+      "most_positive_terms": "the best",
+      "positive_coefficient": 5.839,
+      "most_negative_terms": "waste",
+      "negative_coefficient": -8.202
+    },
+    {
+      "most_positive_terms": "brilliant",
+      "positive_coefficient": 5.762,
+      "most_negative_terms": "poor",
+      "negative_coefficient": -7.871
+    },
+    {
+      "most_positive_terms": "today",
+      "positive_coefficient": 5.718,
+      "most_negative_terms": "terrible",
+      "negative_coefficient": -7.093
+    },
+    {
+      "most_positive_terms": "fun",
+      "positive_coefficient": 5.597,
+      "most_negative_terms": "worse",
+      "negative_coefficient": -6.829
+    },
+    {
+      "most_positive_terms": "amazing",
+      "positive_coefficient": 5.572,
+      "most_negative_terms": "no",
+      "negative_coefficient": -6.705
+    },
+    {
+      "most_positive_terms": "bit",
+      "positive_coefficient": 5.499,
+      "most_negative_terms": "nothing",
+      "negative_coefficient": -6.674
+    },
+    {
+      "most_positive_terms": "enjoyable",
+      "positive_coefficient": 5.406,
+      "most_negative_terms": "dull",
+      "negative_coefficient": -6.606
+    },
+    {
+      "most_positive_terms": "favorite",
+      "positive_coefficient": 5.348,
+      "most_negative_terms": "poorly",
+      "negative_coefficient": -6.42
+    },
+    {
+      "most_positive_terms": "beautiful",
+      "positive_coefficient": 5.306,
+      "most_negative_terms": "unfortunately",
+      "negative_coefficient": -6.334
+    },
+    {
+      "most_positive_terms": "superb",
+      "positive_coefficient": 5.197,
+      "most_negative_terms": "disappointing",
+      "negative_coefficient": -6.307
+    }
+  ]
+}

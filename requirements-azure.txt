@@ -1,0 +1,6 @@
+# Only needed for azure/compare_azure_ai_language.py (not for local training)
+azure-ai-textanalytics>=5.3.0
+azure-core>=1.30.0
+numpy>=1.26
+pandas>=2.2
+scikit-learn>=1.5,<1.12

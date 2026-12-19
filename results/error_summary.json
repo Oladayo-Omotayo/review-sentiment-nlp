@@ -1,0 +1,32 @@
+{
+  "n_test": 4000,
+  "n_errors": 432,
+  "error_rate": 0.108,
+  "false_positives": 208,
+  "false_negatives": 224,
+  "heuristic_flag_counts_among_errors": {
+    "negation_present": 335,
+    "mixed_sentiment_cues": 31,
+    "contrast_marker": 365,
+    "possible_irony_marker": 39,
+    "very_long_over_400_words": 62,
+    "very_short_under_50_words": 15
+  },
+  "heuristic_flag_share_among_errors": {
+    "negation_present": 0.7754629629629629,
+    "mixed_sentiment_cues": 0.07175925925925926,
+    "contrast_marker": 0.8449074074074074,
+    "possible_irony_marker": 0.09027777777777778,
+    "very_long_over_400_words": 0.14351851851851852,
+    "very_short_under_50_words": 0.034722222222222224
+  },
+  "note": "Flags are transparent keyword heuristics, non-exclusive, and not ground-truth annotations. See README error analysis.",
+  "heuristic_flag_share_among_correct": {
+    "negation_present": 0.7572869955156951,
+    "mixed_sentiment_cues": 0.06446188340807175,
+    "contrast_marker": 0.7920403587443946,
+    "possible_irony_marker": 0.08800448430493274,
+    "very_long_over_400_words": 0.12443946188340807,
+    "very_short_under_50_words": 0.028867713004484305
+  }
+}
