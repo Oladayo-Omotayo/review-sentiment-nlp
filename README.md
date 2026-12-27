@@ -1,6 +1,6 @@
 # Review Sentiment Analysis with NLP
 
-**Can a computer reliably tell whether a customer review is positive or
+**Can a computer reliably tell whether a review is positive or
 negative, so a team only has to read the ones that need attention?**
 This project builds and honestly tests a model that does exactly that,
 using 20,000 real, labelled movie reviews.
