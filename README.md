@@ -258,8 +258,7 @@ python src/train.py                  # trains, evaluates, writes figures/ + resu
 python src/make_workflow_diagram.py  # regenerates the workflow diagram
 ```
 
-Seed 42 throughout; figures are saved as both PNG and SVG (the README
-embeds the SVGs). Misclassified examples for inspection are written
+Seed 42 throughout; figures are saved as SVG. Misclassified examples for inspection are written
 to the git-ignored `data/processed/misclassified_examples.csv`.
 
 ### Repository structure
@@ -274,7 +273,7 @@ to the git-ignored `data/processed/misclassified_examples.csv`.
 │   └── make_workflow_diagram.py
 ├── azure/
 │   └── compare_azure_ai_language.py
-├── figures/                    # PNG + SVG versions of every figure
+├── figures/                    # SVG versions of every figure
 └── results/
     ├── metrics.json            # full metrics from the reported run
     └── error_summary.json
