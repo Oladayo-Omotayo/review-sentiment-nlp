@@ -188,8 +188,8 @@ Flags are heuristics, not ground-truth labels, and they overlap:
 
 | Pattern flagged | Share of errors | Share of correct |
 |---|---|---|
+| Contains negation (not, never, n't…) | 88.2% | 87.6% |
 | Contains a contrast marker (but, however, although…) | 84.5% | 79.2% |
-| Contains negation (not, never, n't…) | 77.5% | 75.7% |
 | Very long review (> 400 words) | 14.4% | 12.4% |
 | Possible irony marker (e.g. "yeah right", "!!") | 9.0% | 8.8% |
 | Mixed positive + negative cue words | 7.2% | 6.4% |

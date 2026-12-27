@@ -225,7 +225,11 @@ NEG_WORDS = {
     "stupid", "waste", "horrible", "disappointing", "weak", "annoying",
     "ridiculous", "mess", "fails",
 }
-NEGATION_RE = re.compile(r"\b(not|no|never|hardly|barely|n't|without)\b", re.I)
+# Note: n't needs its own alternative without a leading \b — inside a
+# contraction ("don't", "isn't") there is no word boundary before the n,
+# so r"\bn't\b" would never match. The curly-apostrophe form (n’t) is
+# included because html.unescape can produce it from the raw reviews.
+NEGATION_RE = re.compile(r"(?:\b(?:not|no|never|hardly|barely|without)\b|n['’]t\b)", re.I)
 CONTRAST_RE = re.compile(r"\b(but|however|although|though|yet|despite)\b", re.I)
 IRONY_RE = re.compile(
     r"(yeah right|oh great|oh wonderful|just great|what a (?:joke|mess)|"
