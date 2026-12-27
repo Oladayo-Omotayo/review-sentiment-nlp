@@ -241,5 +241,46 @@
       "most_negative_terms": "disappointing",
       "negative_coefficient": -6.307
     }
-  ]
+  ],
+  "readme_provenance": {
+    "archive_sha256": "c40f74a18d3b61f90feba1e17730e0d38e8b97c05fde7008942e91923d1658fe",
+    "archive_sha256_source": "sha256sum of local data/raw/aclImdb_v1.tar.gz; src/download_data.py prints this on download",
+    "full_dataset_from_archive_readme": {
+      "labelled_reviews": 50000,
+      "train": 25000,
+      "test": 25000,
+      "unlabelled": 50000,
+      "positive_rating_min": 7,
+      "negative_rating_max": 4
+    },
+    "derived_from_confusion_matrices": {
+      "stronger_correct": 3568,
+      "baseline_errors": 491,
+      "stronger_errors": 432,
+      "baseline_error_reduction_share": 0.1202
+    },
+    "example_errors_from_misclassified_csv": {
+      "masterpiece_carrot_top": {
+        "source_file": "test/neg/6637_1.txt",
+        "error_type": "false_positive",
+        "prob_positive": 0.9801
+      },
+      "loved_when_it_first_came_out": {
+        "source_file": "test/neg/8776_4.txt",
+        "error_type": "false_positive",
+        "prob_positive": 0.9786
+      },
+      "plot_is_flimsy": {
+        "source_file": "test/pos/6930_7.txt",
+        "error_type": "false_negative",
+        "prob_positive": 0.0204
+      },
+      "best_kung_fu": {
+        "source_file": "test/neg/4201_1.txt",
+        "error_type": "false_positive",
+        "prob_positive": 0.9933
+      }
+    },
+    "note": "Example-error probabilities are from data/processed/misclassified_examples.csv (git-ignored), written by src/train.py."
+  }
 }

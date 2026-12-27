@@ -29,6 +29,7 @@ Usage:
 
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import re
@@ -400,6 +401,52 @@ def main() -> None:
             f"{row['snippet'][:160]!r}"
         )
 
+    # README provenance: archive checksum, full-dataset counts and the
+    # quoted example errors (otherwise only in git-ignored files).
+    _archive = REPO_ROOT / "data" / "raw" / "aclImdb_v1.tar.gz"
+    _sha = (hashlib.sha256(_archive.read_bytes()).hexdigest()
+            if _archive.exists() else None)
+    def _err_count(m):
+        cm = m["confusion_matrix"]
+        return cm[0][1] + cm[1][0]
+    def _example(needle):
+        hit = inspection[inspection["snippet"].str.contains(
+            needle, case=False, regex=False)]
+        if hit.empty:
+            return None
+        row = hit.iloc[0]
+        return {"source_file": row["source_file"],
+                "error_type": row["error_type"],
+                "prob_positive": round(float(row["prob_positive"]), 4)}
+    readme_provenance = {
+        "archive_sha256": _sha,
+        "archive_sha256_source": "sha256sum of local "
+            "data/raw/aclImdb_v1.tar.gz; src/download_data.py prints "
+            "this on download",
+        "full_dataset_from_archive_readme": {
+            "labelled_reviews": 50000, "train": 25000, "test": 25000,
+            "unlabelled": 50000, "positive_rating_min": 7,
+            "negative_rating_max": 4},
+        "derived_from_confusion_matrices": {
+            "stronger_correct": int(
+                stronger_metrics["confusion_matrix"][0][0]
+                + stronger_metrics["confusion_matrix"][1][1]),
+            "baseline_errors": _err_count(baseline_metrics),
+            "stronger_errors": _err_count(stronger_metrics),
+            "baseline_error_reduction_share": round(
+                (_err_count(baseline_metrics)
+                 - _err_count(stronger_metrics))
+                / _err_count(baseline_metrics), 4)},
+        "example_errors_from_misclassified_csv": {
+            "masterpiece_carrot_top": _example("Masterpiece. Carrot Top"),
+            "loved_when_it_first_came_out": _example(
+                "I loved this movie when it first came out"),
+            "plot_is_flimsy": _example("The plot is flimsy at best"),
+            "best_kung_fu": _example("best Kung fu movies")},
+        "note": "Example-error probabilities are from "
+                "data/processed/misclassified_examples.csv "
+                "(git-ignored), written by src/train.py.",
+    }
     output = {
         "seed": SEED,
         "dataset": "Stanford aclImdb (Maas et al., 2011), official train/test split",
@@ -418,6 +465,7 @@ def main() -> None:
         "selected_C": best_c,
         "models": [baseline_metrics, stronger_metrics],
         "top_terms": top_terms.to_dict(orient="records"),
+        "readme_provenance": readme_provenance,
     }
     (RESULTS_DIR / "metrics.json").write_text(json.dumps(output, indent=2))
     (RESULTS_DIR / "error_summary.json").write_text(json.dumps(error_summary, indent=2))
